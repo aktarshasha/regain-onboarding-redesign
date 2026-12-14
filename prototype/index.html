@@ -50,8 +50,13 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,label:focus-with
 .ctl svg{width:16px;height:16px}
 .hint{font-size:12px;color:var(--dim);line-height:1.5;margin:0}
 /* ---------- Phone ---------- */
-.stage{position:relative;display:grid;place-items:center;min-width:0;min-height:0}
+.stage{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-width:0;min-height:0}
+.proto-note{flex:none;display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:rgba(59,125,30,.1);border:1px solid rgba(59,125,30,.22);color:#2c5a16;font-size:12.5px;font-weight:600;line-height:1.3;text-align:center}
+.proto-note i{width:6px;height:6px;border-radius:50%;background:#3b7d1e;flex:none}
 .phone-wrap{width:395px;height:832px;transform-origin:center center;flex:none}
+@font-face{font-family:"Avanpost Pro";src:local("Avanpost Pro"),local("AvanpostPro-Regular"),url("a/fonts/AvanpostPro.woff2") format("woff2"),url("a/fonts/AvanpostPro.otf") format("opentype"),url("a/fonts/AvanpostPro.ttf") format("truetype");font-display:swap}
+/* App screens use Avanpost Pro; the page and case study keep their fonts */
+.phone{--ui:"Avanpost Pro","Plus Jakarta Sans",ui-sans-serif,system-ui,sans-serif;--display:"Avanpost Pro","Unbounded",ui-sans-serif,system-ui,sans-serif;font-family:var(--ui)}
 .phone{position:relative;width:395px;height:832px;border-radius:54px;background:#050505;padding:10px;box-shadow:0 0 0 1.5px #2a2d28, 0 40px 120px -30px rgba(100,200,60,.18)}
 .screen-host{position:relative;width:375px;height:812px;border-radius:44px;overflow:hidden;background:var(--bg);isolation:isolate}
 .notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:96px;height:26px;border-radius:20px;background:#000;z-index:50}
@@ -364,22 +369,68 @@ h1.hl em{font-style:normal;color:var(--accent)}
 .tn.later{opacity:.38}
 .daychip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:9px;background:var(--surface);align-self:flex-start}
 .daychip i{width:6px;height:6px;border-radius:50%;background:var(--lime)}
-.df{position:relative;overflow:hidden;border-radius:14px;background:#111a0e;border:1.5px solid #24361d;height:116px;display:flex;align-items:center;gap:14px;padding:0 16px;transition:height .45s var(--out),border-color .3s}
-.df .fv{position:absolute;left:0;right:0;bottom:0;height:0;background:rgba(162,229,99,.2);border-top:2px solid var(--lime)}
-.df.done .fv{border-top-color:transparent}
-.df .clk{position:relative;width:84px;height:84px;flex:none;transition:opacity .3s,width .4s}
-.df .clk svg{position:absolute;inset:0;transform:rotate(-90deg)}
-.df .clk b{position:absolute;inset:0;display:grid;place-items:center;font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}
-.df .tx{position:relative;font-size:14.5px;font-weight:700}
-.df .tx small{display:block;font-size:12px;color:var(--muted);font-weight:600;margin-top:2px}
-.df .pc{position:relative;margin-left:auto;font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
-.df.done{height:52px;border-color:#33502a}
-.df.done .clk{width:0;opacity:0}
-.df.done .pc{font-size:0}
-.df.done .pc::after{content:"";display:block;width:22px;height:22px;border-radius:50%;background:var(--check) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b1a06' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/14px no-repeat}
-.brk{position:relative;height:40px;border-radius:11px;background:var(--surface);overflow:hidden;display:flex;align-items:center;padding:0 14px;font-size:13px;font-weight:700}
-.brk .fh{position:absolute;inset:0;background:rgba(162,229,99,.22);transform-origin:left;transform:scaleX(0)}
+.sess{background:#141414;border-radius:24px;padding:10px;display:flex;flex-direction:column;gap:10px}
+.sess .tn::before{display:none}
+.tline:has(.sess){padding-left:0}
+.tline:has(.sess)::before,.tline:has(.sess) .rail,.tline:has(.sess) .tn::before{display:none}
+.df{position:relative;overflow:hidden;border-radius:20px;background:#16280d;height:138px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center}
+.df .fv{position:absolute;left:0;right:0;top:0;height:0;background:#7e9e27}
+.df .pc{position:relative;font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.df .tx{position:relative;font-size:14.5px;font-weight:500}
+.df.done{animation:dfPop .5s var(--out)}
+@keyframes dfPop{40%{transform:scale(1.025)}}
+.brk{position:relative;height:42px;border-radius:999px;background:#1a1a18;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500}
+.brk .fh{position:absolute;inset:0;background:#fc7300;transform-origin:left;transform:scaleX(0);transition:background-color .7s ease}
+.brk.done .fh{background:#7e9e27}
 .brk span{position:relative}
+/* flow state */
+.fx{position:relative;height:320px;border-radius:24px;overflow:hidden;background:radial-gradient(120% 70% at 20% 20%,#0f1d08 0%,transparent 60%),#030502;border:1px solid #1f2a18;flex:none}
+.fx canvas{position:absolute;inset:0;width:100%;height:100%}
+.fx .anim{position:absolute;inset:0}
+.fx .anim.float{animation:flowFloat 6s ease-in-out infinite}
+.fx .hud{position:absolute;left:16px;bottom:16px;display:flex;flex-direction:column;gap:4px}
+.fx .tag{font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#bef65e}
+.fx .clock{font-family:var(--display);font-size:30px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.fx .rank{position:absolute;right:12px;top:14px;padding:6px 10px;border-radius:999px;background:rgba(20,30,12,.8);border:1px solid rgba(162,229,99,.25);font-size:12px;font-weight:600}
+.fx .rank b{color:#bef65e}
+.fx-vs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.fx-vs div{border-radius:16px;background:#141414;padding:12px;font-size:12.5px;color:var(--muted);line-height:1.35;opacity:0;transform:translateY(6px);transition:opacity .5s ease,transform .5s var(--out)}
+.fx-vs div.on{opacity:1;transform:none}
+.fx-vs b{display:block;color:var(--fg);font-size:14px;margin-bottom:3px}
+.fx-vs .fl{background:rgba(126,158,39,.14);box-shadow:inset 0 0 0 1px rgba(162,229,99,.3)}
+.fx-vs .fl b{color:#bef65e}
+.flow-btn{position:relative;overflow:hidden;height:46px;border-radius:999px;border:1.5px solid rgba(162,229,99,.45);background:rgba(126,158,39,.12);color:var(--fg);font:inherit;font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+.flow-btn::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(162,229,99,.22) 50%,transparent 70%);transform:translateX(-100%);animation:flowShine 3.2s ease-in-out infinite}
+@keyframes flowShine{60%,100%{transform:translateX(100%)}}
+.flow-btn svg{flex:none}
+.flow{position:absolute;inset:0;z-index:40;overflow:hidden;background:radial-gradient(120% 60% at 20% 30%,#0f1d08 0%,transparent 60%),radial-gradient(90% 50% at 85% 75%,#0c1806 0%,transparent 65%),#030502;opacity:0;transition:opacity .5s ease}
+.flow.in{opacity:1}
+.flow canvas{position:absolute;inset:0;width:100%;height:100%}
+.flow .anim{position:absolute;inset:0}
+.flow .anim.float{animation:flowFloat 6s ease-in-out infinite}
+@keyframes flowFloat{50%{transform:translateY(-10px) rotate(-1.2deg)}}
+.flow .top{position:absolute;left:0;right:0;top:62px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:0 24px;opacity:0;transform:translateY(8px);transition:opacity .6s ease .9s,transform .6s var(--out) .9s}
+.flow.in .top{opacity:1;transform:none}
+.flow .tag{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#bef65e}
+.flow .clock{font-family:var(--display);font-size:54px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em;text-shadow:0 0 30px rgba(162,229,99,.25)}
+.flow .sub{font-size:13.5px;color:#aab3a2;max-width:26ch}
+.flow .rank{margin-top:10px;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(20,30,12,.75);border:1px solid rgba(162,229,99,.25);font-size:13px;font-weight:600;backdrop-filter:blur(6px)}
+.flow .rank b{color:#bef65e;font-variant-numeric:tabular-nums}
+.flow .rank.up{animation:rankUp .6s var(--out)}
+@keyframes rankUp{40%{transform:scale(1.08);border-color:#bef65e}}
+.flow .end{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);height:42px;padding:0 22px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(10,14,8,.6);color:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer;backdrop-filter:blur(6px);opacity:0;transition:opacity .6s ease 1.4s}
+.flow.in .end{opacity:1}
+.flow .lb{position:absolute;left:14px;right:14px;bottom:14px;z-index:2;background:#111410;border:1px solid #262b22;border-radius:24px;padding:18px 16px 14px;transform:translateY(110%);transition:transform .55s var(--out)}
+.flow .lb.show{transform:none}
+.flow .lb h4{margin:0 0 2px;font-size:18px;font-weight:700}
+.flow .lb p{margin:0 0 12px;font-size:13px;color:#9ba395}
+.flow .lb ol{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-direction:column;gap:6px}
+.flow .lb li{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;background:#181c16;font-size:13.5px}
+.flow .lb li i{font-style:normal;width:26px;color:#9ba395;font-variant-numeric:tabular-nums}
+.flow .lb li span{flex:1}
+.flow .lb li em{font-style:normal;font-variant-numeric:tabular-nums;color:#cfd6c9}
+.flow .lb li.me{background:#7e9e27;color:#0d1a05;font-weight:700}
+.flow .lb li.me i,.flow .lb li.me em{color:#0d1a05}
 .more{font-size:12.5px;color:var(--muted);font-weight:600;padding:2px 0}
 .notes{background:#111a0e;border:1.5px solid #24361d;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
 .notes h5{margin:0;font-size:12.5px;color:var(--muted);font-weight:700}
@@ -496,6 +547,35 @@ body{background:#eceee8;color:#1b2017}
 .jump svg{width:20px;height:20px;flex:none;transition:transform .2s var(--out)}
 .jump:hover svg{transform:translateX(3px)}
 .legend{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:#62695c;align-items:center}
+/* compact panel: everything fits without scrolling */
+.guide{gap:12px}
+.jump{padding:11px 14px}
+.phases{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.guide .phase,.guide .phase.re,.guide .phase.on,.guide .phase.re.on{display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:4px 2px 2px;border:0;border-radius:6px;background:none;box-shadow:none;cursor:pointer}
+.guide .phase:hover{background:none}
+.guide .phase:hover .t{color:#16190f}
+.phase i{display:block;height:5px;border-radius:5px;background:#dfe2da;overflow:hidden}
+.phase.re i{background:#d6ebc4}
+.phase i b{display:block;height:100%;width:0;border-radius:5px;background:#87c660;transition:width .4s var(--out)}
+.phase.on i b{background:#3b7d1e}
+.phase .t{font-size:11.5px;font-weight:600;color:#8d9386;line-height:1.25;text-wrap:balance}
+.phase.re .t{color:#3b7d1e}
+.phase.on .t{color:#16190f;font-weight:700}
+.card{padding:14px 16px;gap:8px}
+.card.redesigned{gap:9px}
+.card .big{font-size:16px;line-height:1.35}
+.card .big::before{margin-bottom:8px}
+.psy-l{width:auto;margin:0 4px 0 0}
+.chip-p{font-size:12px;padding:4px 10px}
+.guide .why,.card.redesigned .why{font-size:13.5px;line-height:1.5}
+#scrTags{display:none}
+.controls{flex-wrap:nowrap}
+.controls .ctl{justify-content:center}
+.controls .ctl:not(.ic){flex:1}
+.ctl.ic{padding:9px 11px}
+.ctl.ic span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.gfoot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto}
+.gfoot .cs-link{padding:8px 12px;font-size:13px}
 
 /* ---------- case study (below the prototype) ----------
    paper #eceee8 · ink #16190f · moss #123307 · lime #a2e563 (on moss only) · leaf #3b7d1e (links) · ember #f5a524 (the student's part) */
@@ -647,9 +727,8 @@ mark.ed{background:transparent;color:var(--leaf);border:1.5px dashed #87c660;bor
 </header>
 <div class="app">
   <aside class="guide" aria-label="Prototype guide">
-    <button class="jump" id="bJump" type="button"><span><b>Jump to the redesigned part</b><small>Skip the original questions and start at Commit to your goal</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-    <ol class="phases" id="phases"></ol>
-    <div class="legend"><span class="badge re">Redesigned</span><span class="badge og">Original flow</span></div>
+    <button class="jump" id="bJump" type="button" title="Skip the original questions and start at Commit to your goal"><span><b>Jump to the redesigned part</b></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    <ol class="phases" id="phases" aria-label="Sections"></ol>
     <div class="card" id="scrCard" aria-live="polite">
       <div class="card-top"><div class="eyebrow" id="scrNum">Screen 1</div><span class="badge" id="scrBadge"></span></div>
       <div class="scr-title" id="scrTitle"></div>
@@ -661,14 +740,13 @@ mark.ed{background:transparent;color:var(--leaf);border:1.5px dashed #87c660;bor
     <div class="controls">
       <button class="ctl" id="bBack" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Back</button>
       <button class="ctl" id="bNext" type="button">Skip screen<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
-      <button class="ctl" id="bMute" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M16 9a4 4 0 010 6"/></svg><span>Voice on</span></button>
-      <button class="ctl" id="bRestart" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 12a9 9 0 109-9 9 9 0 00-6.4 2.6L3 8"/><path d="M3 3v5h5"/></svg>Restart</button>
+      <button class="ctl ic" id="bMute" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M16 9a4 4 0 010 6"/></svg><span>Voice on</span></button>
+      <button class="ctl ic" id="bRestart" title="Restart" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 12a9 9 0 109-9 9 9 0 00-6.4 2.6L3 8"/><path d="M3 3v5h5"/></svg><span>Restart</span></button>
     </div>
-    <p class="hint">Keys: ← → move between screens.</p>
-    <a class="cs-link" href="#case-study">Read the case study</a>
-    <p class="credit">Campus photos from Wikimedia Commons: LBSNAA by Priyatu (CC BY-SA 3.0), IIT Delhi by Shaksham Parimal (CC BY-SA 4.0), AIIMS by Dr.saptarshi (public domain). Notebook and goal photos are generated examples.</p>
+    <div class="gfoot"><p class="hint">Keys: ← → move between screens</p><a class="cs-link" href="#case-study">Read the case study</a></div>
   </aside>
   <main class="stage" id="stage">
+    <p class="proto-note"><i aria-hidden="true"></i>Early prototype, not the final design</p>
     <div class="phone-wrap" id="pw">
       <div class="phone">
         <div class="screen-host" id="host">
@@ -770,7 +848,7 @@ mark.ed{background:transparent;color:var(--leaf);border:1.5px dashed #87c660;bor
     <div class="cs-body">
       <div class="kept">
         <div class="kept-og"><span class="badge og">Original flow</span><p><b>Meet Rega, Knowing you, Protect focus and Conversion</b> already worked, so they stay, with small fixes: nothing preselected, no voice on quick questions, and Rega always finishes a sentence before the next step.</p></div>
-        <div class="kept-re"><span class="badge re">Redesigned</span><p><b>Commit to your goal</b> is where intent turns into a plan: a daily goal, how a session works, the short note, the streak, Strict Mode and the goal photo. The habit gets built here, so this is where I focused.</p></div>
+        <div class="kept-re"><span class="badge re">Redesigned</span><p><b>Commit to your goal</b> is where intent turns into a plan: a daily goal, how a session works, the short note, flow state, the streak, Strict Mode and the goal photo. The habit gets built here, so this is where I focused.</p></div>
       </div>
     </div>
   </section>
@@ -788,6 +866,16 @@ mark.ed{background:transparent;color:var(--leaf);border:1.5px dashed #87c660;bor
       <li><b>Tempted?</b><span>Their goal photo, not the feed</span></li>
     </ol>
     <p class="loop-key"><i></i>The student's part. In the app, this is the orange half of the progress bar.</p>
+  </section>
+
+  <section class="cs-sec">
+    <h2>Flow state</h2>
+    <div class="cs-body">
+      <p>Sessions give a day structure. But on a good day, a timer that says "break now" can pull a student out of the deep work they were finally in. So the redesign gives that feeling a name and a place: <b>flow state</b>.</p>
+      <p>From any session, the student can tap <b>Enter flow state</b>. There are no blocks and no breaks, and the clock counts up instead of down. Distracting apps stay blocked, and every minute counts toward today's leaderboard.</p>
+      <p class="pull">When studying clicks, nothing should stop it.</p>
+      <p>In onboarding, Rega explains it right after the short note, then lets the student try it once. A feature they have felt is one they remember on the day they need it. The leaderboard is a bonus for those days, not the reason to come back: the note and the streak are still the habit.</p>
+    </div>
   </section>
 
   <section class="cs-sec wide">
@@ -837,6 +925,8 @@ mark.ed{background:transparent;color:var(--leaf);border:1.5px dashed #87c660;bor
   </footer>
 </article>
 
+<script src="a/lottie_svg.min.js"></script>
+<script src="a/flow-state.js"></script>
 <script>
 (() => {
 'use strict';
@@ -849,7 +939,7 @@ let muted = false, unlocked = false;
 function loadAudio(){ for (const k in CLIP){ const a = new Audio('v/'+k+'.mp3'); a.preload='auto'; audio[k]=a; } }
 loadAudio();
 /* new lines: drop v/<key>.mp3 into the folder and it replaces the placeholder voice automatically */
-const NEW_LINES=['promise','perm1','perm2','perm3','perm4','allset','mypart','chose2','chose4','chose6','chose8','addicted','blocks2','blocks4','blocks6','blocks8','breakmid','breakeach','shortnote','whynote','reelsstudy','notedown','reelsnow','replacereel','streaks','accountable','ex1upsc','ex1college','ex2','ex3','whystarted'];
+const NEW_LINES=['promise','perm1','perm2','perm3','perm4','allset','mypart','chose2','chose4','chose6','chose8','addicted','blocks2','blocks4','blocks6','blocks8','breakmid','breakeach','shortnote','whynote','reelsstudy','notedown','reelsnow','replacereel','streaks','accountable','ex1upsc','ex1college','ex2','ex3','whystarted','flow1','flow2','flow3','flow4'];
 NEW_LINES.forEach(k=>{ if (CLIP[k]) return; const a=new Audio('v/'+k+'.mp3'); a.preload='auto'; a.addEventListener('loadedmetadata',()=>{ CLIP[k]=a.duration; audio[k]=a; }); a.addEventListener('error',()=>{}); });
 let lastSaid=Promise.resolve();
 const said=()=>lastSaid;
@@ -1145,20 +1235,20 @@ const SCREENS = [
     c.onclick=async()=>{ c.disabled=true; await wait(react('great')); go(+1); }; } },
 { id:'c-session', ph:3, title:'How a session works', rega:true, why:'Rega explains Day 1 one line at a time while the timeline plays it out: deep focus fills up with a running clock, the break fills, then the short note gets made. Splitting hours into 50-minute blocks makes a big number feel doable, and watching the loop once is a rehearsal of doing it. \'Log day 1\' turns on only after the whole loop has played.', big:'They watch a full study day work before they have to do one.', psy:['Mental rehearsal','Chunking'],
   html:()=>{ const h=S.hours, L=noteLines();
-    const dfc=(n)=>`<div class="tn later" data-n="df${n}"><div class="df"><span class="fv"></span><span class="clk"><svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="36" fill="none" stroke="#24361d" stroke-width="7"/><circle class="ar" cx="42" cy="42" r="36" fill="none" stroke="#a2e563" stroke-width="7" stroke-linecap="round" stroke-dasharray="226.2" stroke-dashoffset="226.2"/></svg><b>50:00</b></span><span class="tx">Deep focus ${n}<small>50 min · apps blocked</small></span><span class="pc">0%</span></div></div>`;
+    const dfc=(n)=>`<div class="tn later" data-n="df${n}"><div class="df"><span class="fv"></span><span class="pc">0%</span><span class="tx">Deep focus ${n}</span></div></div>`;
     return `<div class="ask" style="align-items:flex-end;margin-bottom:14px">${rega(64)}<div class="bubble left" data-say style="font-size:14px"></div></div>
     <div class="grow" style="min-height:0;overflow:auto;margin:0 -4px;padding:0 4px" id="sc">
     <div class="tline"><span class="rail"></span>
       <div class="tn" data-n="chip"><span class="daychip"><i></i>Day 1 · ${h} hour session</span></div>
-      ${dfc(1)}
-      <div class="tn later" data-n="brk"><div class="brk"><span class="fh"></span><span id="bl">Short break · 10 min</span></div></div>
-      ${dfc(2)}
+      <div class="sess">${dfc(1)}
+      <div class="tn later" data-n="brk"><div class="brk"><span class="fh"></span><span id="bl">Break 10min</span></div></div></div>
+      <div class="sess">${dfc(2)}</div>
       ${h>2?`<div class="more">+ ${h-2} more focus blocks, with a break after each</div>`:''}
       <div class="tn later" data-n="notes"><div class="notes"><h5>Short notes of today's work</h5>
         <div class="nshot" id="ns">${ico.cam}Upload a photo of what you finished<span>Notes, solved pages, or completed work</span></div>
         <div class="nline" data-t="${L[0]}"></div><div class="nline" data-t="${L[1]}"></div></div></div>
     </div></div>
-    <div class="cta-row">${cta('Log day 1','id="c" disabled')}</div>`; },
+    <div class="cta-row"><button class="flow-btn" type="button" id="fb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#bef65e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M5 12H3M21 12h-2M7 7 5.5 5.5M18.5 18.5 17 17M7 17l-1.5 1.5M18.5 5.5 17 7"/><circle cx="12" cy="12" r="3"/></svg>Enter flow state</button>${cta('Log day 1','id="c" disabled')}</div>`; },
   mount:(el)=>{ const b=$('[data-say]',el), h=S.hours, c=$('#c',el), sc=$('#sc',el);
     const pause=ms=>new Promise(r=>later(r,ms));
     const node=n=>$(`[data-n="${n}"]`,el);
@@ -1166,12 +1256,12 @@ const SCREENS = [
     const reach=n=>{ const t=node(n); t.classList.remove('later'); t.classList.add('on'); const tl=$('.tline',el); rail.style.height=(t.offsetTop+8)+'px'; sc.scrollTo({top:Math.max(0,t.offsetTop+tl.offsetTop-sc.offsetTop-60),behavior:'smooth'}); };
     const finish=n=>{ const t=node(n); t.classList.remove('on'); t.classList.add('done'); };
     const anim=(ms,fn)=>new Promise(res=>{ const t0=performance.now(); const tick=()=>{ if(!el.isConnected) return; const p=Math.min(1,(performance.now()-t0)/ms); fn(p); if(p<1) requestAnimationFrame(tick); else res(); }; requestAnimationFrame(tick); });
-    const runDF=async n=>{ reach('df'+n); const card=$('.df',node('df'+n)); const fv=$('.fv',card), ar=$('.ar',card), tm=$('.clk b',card), pc=$('.pc',card);
-      await anim(3400,p=>{ const e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2; fv.style.height=(e*100)+'%'; ar.style.strokeDashoffset=226.2*(1-e); tm.textContent=fmt(3000*(1-e)); pc.textContent=Math.round(e*100)+'%'; });
+    const runDF=async n=>{ reach('df'+n); const card=$('.df',node('df'+n)); const fv=$('.fv',card), pc=$('.pc',card);
+      await anim(3400,p=>{ const e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2; fv.style.height=(e*100)+'%'; pc.textContent=Math.round(e*100)+'%'; });
       card.classList.add('done'); finish('df'+n); playClip('ding'); };
-    const runBreak=async()=>{ reach('brk'); const fh=$('.fh',node('brk')), bl=$('#bl',el);
-      await anim(2600,p=>{ fh.style.transform=`scaleX(${p})`; const m=Math.ceil(10*(1-p)); bl.textContent= m>0 ? `Short break · completes in ${m} min` : 'Short break · done'; });
-      finish('brk'); };
+    const runBreak=async()=>{ reach('brk'); const br=$('.brk',node('brk')), fh=$('.fh',br);
+      await anim(2600,p=>{ const e=1-Math.pow(1-p,2); fh.style.transform=`scaleX(${e})`; });
+      br.classList.add('done'); finish('brk'); };
     const typeLine=async ln=>{ const t=ln.dataset.t; await anim(t.length*28,p=>{ ln.textContent=t.slice(0,Math.round(p*t.length)); }); };
     (async()=>{
       say(b,{t:`Ah, you have chosen the <em>${h}-hour</em> session.`,clip:'chose'+h}); node('chip').classList.add('done'); await said(); await pause(300);
@@ -1185,7 +1275,8 @@ const SCREENS = [
       finish('notes'); rail.style.height='100%'; await said();
       c.disabled=false; c.animate([{transform:'scale(1)'},{transform:'scale(1.04)'},{transform:'scale(1)'}],{duration:450,easing:'ease-out'});
     })();
-    c.onclick=()=>{ S.day1='a/notes-mine.png'; sparks(22,187,700); later(()=>go(+1),500); }; } },
+    c.onclick=()=>{ S.day1='a/notes-mine.png'; sparks(22,187,700); later(()=>go(+1),500); };
+    $('#fb',el).onclick=()=>openFlow(el); } },
 { id:'c-note', ph:3, title:'Why the short note matters (new)', rega:true, why:'Three short lines instead of one long message. Writing down what they studied makes progress visible, and seeing progress is what keeps people going day to day. It also sets up tomorrow: reading yesterday\'s note first is retrieval practice, and they know exactly where to pick up.', big:'A note turns time spent into progress they can see.', psy:['Progress principle','Retrieval practice'],
   html:()=>{ const L=noteLines(); return `<div class="bubble down" data-say style="max-width:none;text-align:left;margin-bottom:22px;min-height:96px"></div>
     <div style="margin-bottom:18px">${rega(100,'pop')}</div>
@@ -1194,6 +1285,27 @@ const SCREENS = [
   mount:(el)=>{ const b=$('[data-say]',el), c=$('#c',el); const pause=ms=>new Promise(r=>later(r,ms));
     (async()=>{ for (const [t,clip] of [['Why is this <em>short note</em> important?','whynote'],['To create a habit, <em>replace your reels with study sessions</em>.','reelsstudy'],['Write down what you studied today. Tomorrow, <em>recap the lesson</em> or <em>pick up right where you left off</em>.','notedown']]){ say(b,{t,clip}); await said(); await pause(500); }
       c.disabled=false; })();
+    c.onclick=()=>go(+1); } },
+{ id:'c-flow', ph:3, title:'Flow state (new)', rega:true, why:'Sessions give structure, but on good days a timer that says "break now" can pull a student out of deep work. Rega names that feeling, flow, and gives it a home: no sessions, no breaks, apps still blocked, every minute counted on the leaderboard. Seeing it play out, then trying it, makes it a tool they will remember to reach for, not a button they skip past.', big:'When studying clicks, nothing should stop it.', psy:['Flow','Social comparison'],
+  html:()=>`<div class="ask" style="align-items:flex-end;margin-bottom:14px">${rega(64)}<div class="bubble left" data-say style="font-size:14px;min-height:64px"></div></div>
+    <div class="fx" aria-hidden="true"><canvas></canvas><div class="anim"></div>
+      <div class="hud"><span class="tag">Flow state</span><span class="clock">1:24:00</span></div><span class="rank">Today <b>#3</b></span></div>
+    <div class="fx-vs"><div data-v="1"><b>Sessions</b>50-min blocks with breaks. For planning your day.</div><div class="fl" data-v="2"><b>Flow state</b>No timer, no breaks. Study until you choose to stop.</div></div>
+    <div class="grow"></div>
+    <div class="cta-row"><button class="flow-btn" type="button" id="fb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#bef65e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M5 12H3M21 12h-2M7 7 5.5 5.5M18.5 18.5 17 17M7 17l-1.5 1.5M18.5 5.5 17 7"/><circle cx="12" cy="12" r="3"/></svg>Try flow state</button>${cta('Continue','id="c" disabled')}</div>`,
+  mount:(el)=>{ const b=$('[data-say]',el), c=$('#c',el); const pause=ms=>new Promise(r=>later(r,ms));
+    const fx=$('.fx',el), clock=$('.clock',fx); starField($('canvas',fx),40); let lot=null;
+    const t0=performance.now(), base=84*60;
+    const tick=()=>{ if(!el.isConnected){ if(lot) lot.destroy(); return; } const sec=base+Math.floor((performance.now()-t0)/1000); clock.textContent=`${Math.floor(sec/3600)}:${String(Math.floor(sec/60)%60).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}`; requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+    (async()=>{
+      say(b,{t:'One more thing. Some days, studying just clicks and you <em>lose track of time</em>. That is <em>flow</em>.',clip:'flow1'}); later(()=>{ lot=flowLottie($('.anim',fx),'xMidYMax slice'); },400); await said(); await pause(400);
+      say(b,{t:'When you feel it, don\'t let a timer stop you. Tap <em>Enter flow state</em>.',clip:'flow2'}); $('[data-v="1"]',el).classList.add('on'); later(()=>$('[data-v="2"]',el).classList.add('on'),500); await said(); await pause(400);
+      say(b,{t:'No sessions, no breaks. Your apps stay blocked, and every minute counts on the <em>leaderboard</em>.',clip:'flow3'}); await said(); await pause(300);
+      say(b,{t:'Go on, try it.',clip:'flow4'}); await said();
+      c.disabled=false; c.animate([{transform:'scale(1)'},{transform:'scale(1.04)'},{transform:'scale(1)'}],{duration:450,easing:'ease-out'});
+    })();
+    $('#fb',el).onclick=()=>openFlow(el);
     c.onclick=()=>go(+1); } },
 { id:'c-streak', ph:3, title:'From doom scrolling to study sessions (new)', rega:true, why:'The days fill with reels first, the way they look today. Then each session swaps a reel for a real page of notes, Day 1 being their own photo, and the streak counts up. Habits change when a behaviour is replaced, not just removed. A growing chain of days is something people don\'t want to break.', big:'Doom scrolling they won\'t remember, swapped for days they can see.', psy:['Habit replacement','Don\'t break the chain'],
   html:()=>`<div class="ask" style="align-items:center;margin-bottom:14px">${rega(56)}<div class="bubble left" data-say></div></div>
@@ -1338,7 +1450,7 @@ let audioReady = false;
 function unlockAudio(){ unlocked=true; if (audioReady) return; audioReady=true; Object.values(audio).forEach(a=>{ a.muted=true; a.play().then(()=>{a.pause(); a.currentTime=0; a.muted=false;}).catch(()=>{a.muted=false;}); }); }
 const phaseCounts = PH.map((_,p)=>SCREENS.filter(s=>s.ph===p).length);
 const phasesEl = $('#phases');
-phasesEl.innerHTML = PH.map((n,i)=>`<li><button class="phase${i===3?' re':''}" type="button" data-p="${i}"><span class="n">${i+1}</span><span class="t">${n}${i===3?'<span class="badge re sm">Redesigned</span>':''}</span><span class="c">${phaseCounts[i]} screens</span></button></li>`).join('');
+phasesEl.innerHTML = PH.map((n,i)=>`<li><button class="phase${i===3?' re':''}" type="button" data-p="${i}" title="${n} · ${phaseCounts[i]} screens"><i><b></b></i><span class="t">${n}</span></button></li>`).join('');
 $$('.phase').forEach(b=>b.onclick=()=>{ unlockAudio(); const i=SCREENS.findIndex(s=>s.ph===+b.dataset.p && s.id!=='splash'); go(i-idx,'fade'); });
 let voiceTag = null;
 function setVoiceTag(t){ voiceTag=t; paintTags(); }
@@ -1356,14 +1468,59 @@ function bumpProg(extra=0){
     bars[i].style.width = w+'%'; });
 }
 function goId(id, mode){ const i=SCREENS.findIndex(s=>s.id===id); go(i-idx, mode); }
+function starField(cv, n){
+  const cx=cv.getContext('2d'), dpr=Math.min(2,devicePixelRatio||1), W=cv.clientWidth, H=cv.clientHeight; cv.width=W*dpr; cv.height=H*dpr; cx.scale(dpr,dpr);
+  const st=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()<.12?1.6:Math.random()*1+.3,p:Math.random()*6.28,s:.6+Math.random()*1.4}));
+  let on=true; const draw=t=>{ if(!on||!cv.isConnected) return; cx.clearRect(0,0,W,H);
+    for(const s of st){ const tw=.45+.55*Math.sin(s.p+t/1000*s.s); s.y-=.04*s.s; if(s.y<-2) s.y=H+2;
+      cx.globalAlpha=Math.max(.1,tw); cx.fillStyle='#fff'; cx.beginPath(); cx.arc(s.x,s.y,s.r,0,6.283); cx.fill();
+      if(s.r>1.4){ cx.globalAlpha=tw*.25; cx.beginPath(); cx.arc(s.x,s.y,s.r*3,0,6.283); cx.fill(); } }
+    requestAnimationFrame(draw); };
+  requestAnimationFrame(draw); return ()=>{ on=false; };
+}
+function flowLottie(box, align){
+  if (!window.lottie || !window.FLOW_ANIM) return null;
+  const a=lottie.loadAnimation({container:box,renderer:'svg',loop:false,autoplay:true,animationData:JSON.parse(JSON.stringify(window.FLOW_ANIM)),rendererSettings:{preserveAspectRatio:align||'xMidYMid slice'}});
+  a.addEventListener('complete',()=>box.classList.add('float')); return a;
+}
+/* ---------------- flow state: no sessions, open-ended study, counts toward the leaderboard ---------------- */
+const FLOW_SPEED = 60; // prototype fast-forward: 1 real second shows as 1 minute, so the rank visibly climbs. Set to 1 for real time.
+const FLOW_BOARD = [['Ananya',190],['Rohit',150],['Meera',118],['Kabir',92],['Ishita',72],['Arjun',56],['Sneha',43],['Vikram',33],['Pooja',25],['Aditya',18],['Nisha',12],['Rahul',7],['Tanvi',3]];
+function openFlow(screen){
+  if ($('.flow',host)) return;
+  const paused = curAudio && !curAudio.paused ? curAudio : null; if (paused) paused.pause();
+  const f=document.createElement('div'); f.className='flow'; f.setAttribute('role','dialog'); f.setAttribute('aria-label','Flow state');
+  f.innerHTML=`<canvas aria-hidden="true"></canvas><div class="anim" aria-hidden="true"></div>
+    <div class="top"><span class="tag">Flow state</span><div class="clock" aria-live="off">0:00:00</div><div class="sub">No sessions. No breaks. Study as long as you want.</div><div class="rank" aria-live="polite">Today's leaderboard <b>#14</b></div></div>
+    <button class="end" type="button">End flow</button>
+    <div class="lb" aria-live="polite"></div>`;
+  host.appendChild(f); requestAnimationFrame(()=>f.classList.add('in'));
+  const t0=performance.now(); let alive=true; const stopStars=starField($('canvas',f),90);
+  const box=$('.anim',f); const lot=flowLottie(box);
+  // count-up clock + leaderboard rank
+  const clock=$('.clock',f), rank=$('.rank b',f), rankEl=$('.rank',f); let lastRank=14, mins=0;
+  const fmtT=sec=>{ const h=Math.floor(sec/3600), m=Math.floor(sec/60)%60, s=Math.floor(sec)%60; return `${h}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`; };
+  const tick=()=>{ if(!alive||!f.isConnected) return; const sec=(performance.now()-t0)/1000*FLOW_SPEED; mins=sec/60; clock.textContent=fmtT(sec);
+    const r=FLOW_BOARD.filter(([,m])=>m>mins).length+1; if(r!==lastRank){ lastRank=r; rank.textContent='#'+r; rankEl.classList.remove('up'); void rankEl.offsetWidth; rankEl.classList.add('up'); }
+    requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+  const close=()=>{ alive=false; stopStars(); f.classList.remove('in'); setTimeout(()=>{ if(lot) lot.destroy(); f.remove(); },500); if(paused && screen.isConnected) paused.play().catch(()=>{}); };
+  $('.end',f).onclick=()=>{
+    if ($('.lb.show',f)) return; alive=false; const m=Math.floor(mins);
+    const rows=[...FLOW_BOARD.map(([n,v])=>({n,v})),{n:'You',v:m,me:true}].sort((a,b)=>b.v-a.v);
+    const i=rows.findIndex(r=>r.me); const from=Math.max(0,Math.min(i-2,rows.length-5)); const show=rows.slice(from,from+5);
+    const hm=v=>v>=60?`${Math.floor(v/60)}h ${v%60}m`:`${v}m`;
+    const lb=$('.lb',f); lb.innerHTML=`<h4>${hm(m)} in flow</h4><p>You are #${i+1} on today's leaderboard.</p><ol>${show.map(r=>`<li class="${r.me?'me':''}"><i>${rows.indexOf(r)+1}</i><span>${r.n}</span><em>${hm(r.v)}</em></li>`).join('')}</ol>${cta('Back to session','id="fbk"')}`;
+    lb.classList.add('show'); $('.end',f).style.display='none'; $('#fbk',lb).onclick=close; };
+}
 function go(delta, mode){
   const ni = Math.max(0, Math.min(SCREENS.length-1, idx+delta)); if (ni===idx && idx!==-1) return;
   const back = delta<0; render(ni, back, mode);
 }
-function restart(){ reset(); histStack=[]; clearTimers(); stopVoice(); $$('.sheet-bg,.toast,.sparks',host).forEach(x=>x.remove()); idx=-1; render(0,false,'fade'); }
+function restart(){ reset(); histStack=[]; clearTimers(); stopVoice(); $$('.sheet-bg,.toast,.sparks,.flow',host).forEach(x=>x.remove()); idx=-1; render(0,false,'fade'); }
 function render(ni, back, mode){
   clearTimers(); stopVoice(); ++sayToken; voiceTag=null;
-  $$('.sheet-bg,.toast',host).forEach(x=>x.remove());
+  $$('.sheet-bg,.toast,.flow',host).forEach(x=>x.remove());
   const old = $('.screen:not(.leave)', host);
   const oldRega = old && $('[data-rega]', old);
   const oldRect = oldRega && oldRega.getBoundingClientRect();
@@ -1385,7 +1542,7 @@ function render(ni, back, mode){
 }
 function updatePanel(){
   const s = SCREENS[idx];
-  $('#scrNum').textContent = `Screen ${idx+1} of ${SCREENS.length}`;
+  $('#scrNum').textContent = `Screen ${idx+1} of ${SCREENS.length}`+(/\(new\)/.test(s.title)?' · New screen':'');
   $('#scrTitle').textContent = s.title.replace(' (new)','');
   $('#scrWhy').textContent = s.why;
   const re = s.ph===3; $('#scrCard').classList.toggle('redesigned', re);
@@ -1393,7 +1550,8 @@ function updatePanel(){
   $('#scrBig').textContent = s.big || ''; $('#scrBig').hidden = !s.big;
   $('#scrPsy').innerHTML = s.psy ? '<span class="psy-l">Psychology</span>'+s.psy.map(x=>`<span class="chip-p">${x}</span>`).join('') : ''; $('#scrPsy').hidden = !s.psy;
   const card=$('#scrCard'); card.classList.remove('flash'); void card.offsetWidth; card.classList.add('flash');
-  $$('.phase').forEach(b=>{ const p=+b.dataset.p; b.classList.toggle('on', p===s.ph); b.classList.toggle('done', p<s.ph); });
+  $$('.phase').forEach(b=>{ const p=+b.dataset.p; b.classList.toggle('on', p===s.ph); b.classList.toggle('done', p<s.ph);
+    const first=SCREENS.findIndex(x=>x.ph===p), k=p<s.ph?1:p>s.ph?0:(idx-first+1)/phaseCounts[p]; $('b',b).style.width=(k*100)+'%'; });
   paintTags();
 }
 /* tap ripple, from the touch point */
@@ -1413,7 +1571,7 @@ const toggleMute = () => { muted = !muted; if (muted) stopVoice(); $('#bMute').s
 $('#bMute').onclick = toggleMute; $('#mMute').onclick = toggleMute;
 document.addEventListener('keydown', e => { if (e.target.matches('input,textarea')) return; if (e.key==='ArrowRight'){ unlocked=true; go(+1); } if (e.key==='ArrowLeft') go(-1); });
 /* fit phone */
-function fit(){ const st=$('#stage'); const h=st.clientHeight || innerHeight, w=st.clientWidth || innerWidth; scale = Math.min(1, (h-8)/832, (w-8)/395); $('#pw').style.transform=`scale(${scale})`; $('#pw').style.margin = `${(832*scale-832)/2}px ${(395*scale-395)/2}px`; }
+function fit(){ const st=$('#stage'); const h=st.clientHeight || innerHeight, w=st.clientWidth || innerWidth; scale = Math.min(1, (h-8-44)/832, (w-8)/395); $('#pw').style.transform=`scale(${scale})`; $('#pw').style.margin = `${(832*scale-832)/2}px ${(395*scale-395)/2}px`; }
 addEventListener('resize', fit); fit();
 try{ speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged=()=>{}; }catch(e){}
 /* case study grid, built from the redesigned screens' notes */

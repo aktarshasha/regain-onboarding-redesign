@@ -27,15 +27,19 @@ The prototype picks it up automatically and stops using the placeholder voice fo
 | ✅ whynote.mp3 | 22 · Why the short note | Why is this short note important? |
 | ✅ reelsstudy.mp3 | 22 | To create a habit, replace your reels with study sessions. |
 | ✅ notedown.mp3 | 22 | Write down what you studied today. Tomorrow, recap the lesson or pick up right where you left off. |
-| ✅ reelsnow.mp3 | 23 · Streaks | Right now, your days go to endless doom scrolling. |
-| ✅ replacereel.mp3 | 23 | Replace the doom scrolling you don't even remember with study sessions that take you closer to your goal. |
-| ✅ streaks.mp3 | 23 | Every day you study adds to your streak. |
-| ✅ accountable.mp3 | 25 · Goal photo | Want to stay accountable? In Strict Mode, every time you open a distracting app, I'll show you your goal. |
-| ✅ ex1upsc.mp3 | 25 (UPSC) | Like a photo of LBSNAA, where you want to be. |
-| ✅ ex1college.mp3 | 25 (other exams) | Like a photo of your dream college. |
-| ✅ ex2.mp3 | 25 | Or the result you missed last time. |
-| ✅ ex3.mp3 | 25 | Or your goal, written in your own handwriting. |
-| ✅ whystarted.mp3 | 26 · Blocked app | Now, whenever you open a blocked app, you'll see why you started. |
+| ✅ flow1.mp3 | 23 · Flow state | One more thing. Some days, studying just clicks and you lose track of time. That is flow. |
+| ✅ flow2.mp3 | 23 | When you feel it, don't let a timer stop you. Tap Enter flow state. |
+| ✅ flow3.mp3 | 23 | No sessions, no breaks. Your apps stay blocked, and every minute counts on the leaderboard. |
+| ✅ flow4.mp3 | 23 | Go on, try it. |
+| ✅ reelsnow.mp3 | 24 · Streaks | Right now, your days go to endless doom scrolling. |
+| ✅ replacereel.mp3 | 24 | Replace the doom scrolling you don't even remember with study sessions that take you closer to your goal. |
+| ✅ streaks.mp3 | 24 | Every day you study adds to your streak. |
+| ✅ accountable.mp3 | 26 · Goal photo | Want to stay accountable? In Strict Mode, every time you open a distracting app, I'll show you your goal. |
+| ✅ ex1upsc.mp3 | 26 (UPSC) | Like a photo of LBSNAA, where you want to be. |
+| ✅ ex1college.mp3 | 26 (other exams) | Like a photo of your dream college. |
+| ✅ ex2.mp3 | 26 | Or the result you missed last time. |
+| ✅ ex3.mp3 | 26 | Or your goal, written in your own handwriting. |
+| ✅ whystarted.mp3 | 27 · Blocked app | Now, whenever you open a blocked app, you'll see why you started. |
 
 Only needed if a student picks an exam other than UPSC (the UPSC versions already use Rega's original voice):
 - 8 · "What [exam] rank are you aiming for?" / "What percentage are you aiming for?"

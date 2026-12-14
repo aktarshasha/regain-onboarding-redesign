@@ -35,3 +35,6 @@ Running log of what you've asked for in the case study. Newest at the bottom.
 - What I learned: text turned soft green (body #2d4a1f, lead-ins #336d18, heading #2f5f1a) as the case study's highlight.
 - What's next: written as one direction, not the only solution; no users to test with; a few friends tried it and responded very positively; next step is testing with real students (day 2 / day 7). At a glance Result updated to mention the friends.
 - What's next: condensed to one paragraph; 'In my opinion' added, 'practical way' highlighted; added that leaderboard and social proof still help DAU/MAU.
+
+## 2026-12-15
+- Flow state: added to the case study without changing the existing sections. "What I kept, what I redesigned" now lists flow state among the redesigned steps. New "Flow state" section between "The new habit loop" and "Psychology, screen by screen": why sessions alone can break deep work, what flow state does (no blocks or breaks, clock counts up, apps blocked, minutes count on today's leaderboard), a pull line "When studying clicks, nothing should stop it.", and how onboarding introduces it. It notes that the leaderboard is a bonus and the note and streak are still the habit, which matches "The problem". The psychology list picks up the new screen by itself.
